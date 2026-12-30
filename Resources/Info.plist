@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleExecutable</key><string>IPCamsPiP</string>
+	<key>CFBundleIdentifier</key><string>com.rtsp.pippip</string>
+	<!-- 外部 App 拉起：rtsppip:// 裸启（用已存地址） / rtsppip://?url=<rtsp地址> 换地址 -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key><string>com.rtsp.pippip</string>
+			<key>CFBundleURLSchemes</key><array><string>rtsppip</string></array>
+		</dict>
+	</array>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>监控悬浮窗</string>
+	<key>CFBundleDisplayName</key><string>监控悬浮窗</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>2.0.11</string>
+	<key>CFBundleVersion</key><string>211</string>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<key>MinimumOSVersion</key><string>15.0</string>
+	<key>UILaunchScreen</key><dict/>
+	<!-- 桌面图标：图 "大屏 + 右下小窗"，即本 App 的形态（全屏画面 → 缩成悬浮小窗）。
+	     注意不要写 CFBundleIconName（那是 Assets.car 的键，这里用的是散装 PNG）。 -->
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIcon29x29</string>
+				<string>AppIcon40x40</string>
+				<string>AppIcon60x60</string>
+			</array>
+			<key>UIPrerenderedIcon</key><false/>
+		</dict>
+	</dict>
+	<key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
+	<key>UISupportedInterfaceOrientations</key><array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<!-- 无主界面：隐藏状态栏，纯黑空界面 -->
+	<key>UIStatusBarHidden</key><true/>
+	<key>UIViewControllerBasedStatusBarAppearance</key><false/>
+	<!-- PiP 后台保活必需：声明音频后台模式 -->
+	<key>UIBackgroundModes</key><array><string>audio</string></array>
+	<!-- 1.7.0：长按桌面图标 —— 4K / 720p 一键切通道播放，设置地址改默认通道 -->
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key><string>com.rtsp.pippip.4k</string>
+			<key>UIApplicationShortcutItemTitle</key><string>4K</string>
+			<key>UIApplicationShortcutItemSubtitle</key><string>主码流</string>
+			<key>UIApplicationShortcutItemIconType</key><string>UIApplicationShortcutIconTypeCaptureVideo</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key><string>com.rtsp.pippip.720p</string>
+			<key>UIApplicationShortcutItemTitle</key><string>720p</string>
+			<key>UIApplicationShortcutItemSubtitle</key><string>子码流</string>
+			<key>UIApplicationShortcutItemIconType</key><string>UIApplicationShortcutIconTypeCaptureVideo</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key><string>com.rtsp.pippip.seturl</string>
+			<key>UIApplicationShortcutItemTitle</key><string>设置地址</string>
+			<key>UIApplicationShortcutItemIconType</key><string>UIApplicationShortcutIconTypeCompose</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key><string>com.rtsp.pippip.debug</string>
+			<key>UIApplicationShortcutItemTitle</key><string>调试</string>
+			<key>UIApplicationShortcutItemSubtitle</key><string>自定义取景框与旋转</string>
+			<key>UIApplicationShortcutItemIconType</key><string>UIApplicationShortcutIconTypeCapturePhoto</string>
+		</dict>
+	</array>
+</dict>
+</plist>
